@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Dragon Ball Universe</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Bangers', cursive;
+      background: url('https://wallpapercave.com/wp/wp2754827.jpg') no-repeat center center fixed;
+      background: linear-gradient(to bottom,#ffcc00,#ff6600);
+      color: #fff;
+      text-align: center;
+    }
+
+    header {
+      background-color: rgba(255, 255, 255, 0.074);
+      padding: 80px 20px;
+      color: white;
+      text-shadow: 2px 2px 4px #00000000;
+    }
+
+    header h1 {
+      font-size: 60px;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 24px;
+    }
+
+    .personajes {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      padding: 40px 20px;
+    }
+
+    .personaje {
+      background-color: rgba(64, 63, 61, 0.452);
+      border-radius: 15px;
+      padding: 10px;
+      width: 200px;
+      transition: transform 0.3s ease;
+    }
+
+    .personaje:hover {
+      transform: scale(1.1);
+    }
+
+    .personaje img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    audio {
+      margin: 30px auto;
+      display: block;
+    }
+
+    footer {
+      background-color: #222;
+      padding: 20px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>¡Bienvenido al Universo Dragon Ball!</h1>
+    <p>Conoce a los guerreros Z y revive el legendario opening</p>
+  </header>
+
+  <section class="personajes" id="personajes">
+    <!-- Personajes principales se cargarán aquí -->
+  </section>
+
+  <section>
+    <h2>🎵 Opening Principal</h2>
+    <audio controls>
+      <!-- Usa una ruta relativa si el archivo está en la misma carpeta -->
+      <source src="chala-head-chala.mp3" type="audio/mpeg">
+      <!-- O usa una URL pública si lo subiste a internet -->
+      <!-- <source src="https://tusitio.com/audio/chala-head-chala.mp3" type="audio/mpeg"> -->
+      Tu navegador no soporta el elemento de audio.
+    </audio>
+  </section>
+
+  <footer>
+    © 2025 Fan Page de Dragon Ball. ¡Kamehameha!
+  </footer>
+
+  <script>
+    const principales = ["Goku", "Vegeta", "Piccolo", "Gohan", "Bulma", "Krillin", "Trunks", "Freezer"];
+
+    fetch('https://dragonball-api.com/api/characters')
+      .then(res => res.json())
+      .then(data => {
+        const container = document.getElementById('personajes');
+        const filtrados = data.items
+          .filter(p => principales.includes(p.name))
+          .slice(0, data.items.length - 3); // excluye los últimos 3
+
+        filtrados.forEach(personaje => {
+          const div = document.createElement('div');
+          div.className = 'personaje';
+          div.innerHTML = `
+            <img src="${personaje.image}" alt="${personaje.name}">
+            <p>${personaje.name}</p>
+          `;
+          container.appendChild(div);
+        });
+      })
+      .catch(err => console.error('Error al cargar personajes:', err));
+  </script>
+</body>
+</html>
